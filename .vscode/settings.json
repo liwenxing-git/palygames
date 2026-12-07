@@ -1,3 +1,96 @@
 {
-    "C_Cpp.errorSquiggles": "disabled"
+    "C_Cpp.errorSquiggles": "disabled",
+    "accessibility.signals.chatResponseReceived": {
+        "sound": "on"
+    },
+    "accessibility.signals.chatUserActionRequired": {
+        "sound": "on"
+    },
+    "accessibility.signals.chatEditModifiedFile": {
+        "sound": "on"
+    },
+    "accessibility.signals.chatRequestSent": {
+        "sound": "on"
+    },
+    "accessibility.signals.clear": {
+        "sound": "on"
+    },
+    "accessibility.signals.codeActionApplied": {
+        "sound": "on"
+    },
+    "accessibility.signals.codeActionTriggered": {
+        "sound": "on"
+    },
+    "accessibility.signals.diffLineDeleted": {
+        "sound": "on"
+    },
+    "accessibility.signals.diffLineInserted": {
+        "sound": "on"
+    },
+    "accessibility.signals.diffLineModified": {
+        "sound": "on"
+    },
+    "accessibility.signals.editsKept": {
+        "sound": "on"
+    },
+    "accessibility.signals.editsUndone": {
+        "sound": "on"
+    },
+    "accessibility.signals.format": {
+        "sound": "always"
+    },
+    "accessibility.signals.lineHasBreakpoint": {
+        "sound": "on"
+    },
+    "accessibility.signals.lineHasError": {
+        "sound": "on"
+    },
+    "accessibility.signals.lineHasFoldedArea": {
+        "sound": "on"
+    },
+    "accessibility.signals.lineHasInlineSuggestion": {
+        "sound": "on"
+    },
+    "accessibility.signals.lineHasWarning": {
+        "sound": "on"
+    },
+    "accessibility.signals.noInlayHints": {
+        "sound": "on"
+    },
+    "accessibility.signals.notebookCellCompleted": {
+        "sound": "on"
+    },
+    "accessibility.signals.notebookCellFailed": {
+        "sound": "on"
+    },
+    "accessibility.signals.onDebugBreak": {
+        "sound": "on"
+    },
+    "accessibility.signals.positionHasError": {
+        "sound": "on"
+    },
+    "accessibility.signals.positionHasWarning": {
+        "sound": "on"
+    },
+    "accessibility.signals.progress": {
+        "sound": "on"
+    },
+    "accessibility.signals.terminalBell": {
+        "sound": "on"
+    },
+    "accessibility.signals.taskFailed": {
+        "sound": "on"
+    },
+    "accessibility.signals.taskCompleted": {
+        "sound": "on"
+    },
+    "accessibility.signals.save": {
+        "sound": "always"
+    },
+    "accessibility.signals.terminalCommandSucceeded": {
+        "sound": "on"
+    },
+    "accessibility.signals.terminalQuickFix": {
+        "sound": "on"
+    }
 }

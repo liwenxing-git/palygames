@@ -19,6 +19,8 @@ struct Tetromino {
 
 Tetromino currentBlock;
 
+bool checkCollision(int nextX, int nextY);
+
 int tempblock[7][4][4] = {
     {{0,0,0,0},{0,0,0,0},{1,1,1,1},{0,0,0,0}},
     {{0,0,0,0},{0,1,1,0},{0,1,1,0},{0,0,0,0}},
@@ -36,19 +38,19 @@ void hideCursor() {
     cursorInfo.bVisible = FALSE;
     SetConsoleCursorInfo(consoleHandle, &cursorInfo);
 }
-int move(){
+void move(){
     if(_kbhit()){
         int key=_getch();
         if(key==224||key==0){
          key=_getch();
          switch(key){
             case 75:
-                if(!checkCollison(currentBlock.x-1,currentBlock.y)){
+                if(!checkCollision(currentBlock.x-1,currentBlock.y)){
                     currentBlock.x--;
                 }
                 break;
             case 77:
-                if(!checkCollison(currentBlock.x+1,currentBlock.y)){
+                if(!checkCollision(currentBlock.x+1,currentBlock.y)){
                     currentBlock.x++;
                 }
                 break;  
@@ -59,7 +61,8 @@ int move(){
 
     }
 }
-void initGame() {
+}
+void initGame(){
     int type = rand() % 7;
     currentBlock.x = WIDTH / 2 - 2;
     currentBlock.y = 0;
@@ -72,7 +75,7 @@ void initGame() {
 }
 
 // 碰撞检测（落地判断）
-bool checkCollision(int nextX, int nextY) {
+bool checkCollision(int nextX, int nextY){
     for (int r = 0; r < 4; ++r) {
         for (int c = 0; c < 4; ++c) {
             if (currentBlock.shape[r][c] == 1) {
@@ -86,7 +89,7 @@ bool checkCollision(int nextX, int nextY) {
     return false;
 }
 
-void fixedBlock() {
+void fixedBlock(){
     for (int r = 0; r < 4; ++r) {
         for (int c = 0; c < 4; ++c) {
             if (currentBlock.shape[r][c] == 1) {
@@ -99,7 +102,12 @@ void fixedBlock() {
     }
 }
 
-void draw() {
+void draw(){
+    for(int y=0;y<HEIGHT;++y){
+        for(int x=0;x<WIDTH;++x){
+            screen[y][x]=0;
+        }
+    }
     // 1. 双缓冲准备数据
     for (int y = 0; y < HEIGHT; ++y) {
         for (int x = 0; x < WIDTH; ++x) {
@@ -134,19 +142,18 @@ void draw() {
     cout << "----------------------" << endl;
 }
 
-int main() {
+int main(){
+     initGame();
     // 🚨 注意：srand 和 hideCursor 必须在 while 循环外面！
     srand(static_cast<unsigned int>(time(0)));
     hideCursor();
-    initGame();
-
     int dropInterval = 50; // 下落速度：500毫秒
     int dropTimer = 0;      // 计时器
 
     while (true) {
-        move();
+        
         draw(); // 1. 每一帧先画出来
-
+        move();
         // 2. 计时与自动下落
         Sleep(11);
         dropTimer += 10;
